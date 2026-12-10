@@ -6,10 +6,23 @@ import { brokeredPreviewStorage } from './previewAuthStorage';
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
+// Trade OS serves many companies from one database. The public site says which
+// company it is with an x-site-domain header on database (REST) calls only;
+// edge functions and storage keep their usual headers so CORS is unchanged.
+const SITE_DOMAIN = import.meta.env.VITE_SITE_DOMAIN || 'truficient.com';
+const siteFetch: typeof fetch = (input, init) => {
+  const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+  if (!url.includes('/rest/v1/')) return fetch(input, init);
+  const headers = new Headers(init?.headers);
+  headers.set('x-site-domain', SITE_DOMAIN);
+  return fetch(input, { ...init, headers });
+};
+
 // Import the supabase client like this:
 // import { supabase } from "@/integrations/supabase/client";
 
 export const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+  global: { fetch: siteFetch },
   auth: {
     storage: brokeredPreviewStorage(),
     persistSession: true,

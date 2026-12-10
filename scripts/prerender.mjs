@@ -77,9 +77,9 @@ const H1_TIMEOUT_MS = 9000;
 // Hardcoded fallbacks — PUBLISHABLE (anon) values, identical to client.ts and
 // already shipped in the client bundle. Safe to commit; used when the standalone
 // `node scripts/prerender.mjs` step runs without VITE_* present in process.env.
-const FALLBACK_SUPABASE_URL = 'https://xvsgdzwadxbwpevdezbp.supabase.co';
+const FALLBACK_SUPABASE_URL = 'https://cnnwcjmyfxmqspjinsva.supabase.co'; // Trade OS
 const FALLBACK_SUPABASE_KEY =
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh2c2dkendhZHhid3BldmRlemJwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjgzNDYwOTIsImV4cCI6MjA4MzkyMjA5Mn0.4mZeybSGCDJqQQDLLJdrJi0ZfTVXrMQkXn9rbEfERlM';
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNubndjam15ZnhtcXNwamluc3ZhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU4MTY4NTUsImV4cCI6MjEwMTM5Mjg1NX0.y8uGFxDGy_zBPUTkSTboq27eziVdYL14AfyTla_9ecE';
 
 const SUPABASE_URL =
   process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL || FALLBACK_SUPABASE_URL;
@@ -95,7 +95,11 @@ console.log(
 );
 
 const supabase = SUPABASE_URL && SUPABASE_KEY
-  ? createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false } })
+  ? createClient(SUPABASE_URL, SUPABASE_KEY, {
+      auth: { persistSession: false },
+      // Trade OS: tells the database which company's published pages to return.
+      global: { headers: { 'x-site-domain': process.env.VITE_SITE_DOMAIN || 'truficient.com' } },
+    })
   : null;
 
 // ---------------------------------------------------------------------------
