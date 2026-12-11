@@ -7595,6 +7595,10 @@ export type Database = {
         Args: { p_since: string; p_table: string }
         Returns: Json
       }
+      sync_export_storage: {
+        Args: { p_bucket: string; p_offset: number }
+        Returns: Json
+      }
     }
     Enums: {
       admin_cost_type: "fixed" | "percentage" | "per_job"
