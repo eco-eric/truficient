@@ -7529,6 +7529,7 @@ export type Database = {
       }
     }
     Functions: {
+      check_sync_export_secret: { Args: { p_secret: string }; Returns: boolean }
       generate_contract_number: {
         Args: Record<PropertyKey, never>
         Returns: string
@@ -7592,7 +7593,7 @@ export type Database = {
         Returns: string
       }
       sync_export_changes: {
-        Args: { p_since: string; p_table: string }
+        Args: { p_offset?: number; p_since: string; p_table: string }
         Returns: Json
       }
       sync_export_storage: {

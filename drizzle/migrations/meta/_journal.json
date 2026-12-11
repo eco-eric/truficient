@@ -29,6 +29,13 @@
       "when": 1796947606581,
       "tag": "0003_widen_sync_export_and_add_storage_export",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796955588412,
+      "tag": "0004_sync_export_offset_and_secret_check",
+      "breakpoints": true
     }
   ]
 }

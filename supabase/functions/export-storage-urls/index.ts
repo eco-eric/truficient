@@ -32,18 +32,9 @@ Deno.serve(async (req) => {
     const syncSecret = req.headers.get("x-sync-secret");
     if (!syncSecret) return jsonResponse({ error: "Unauthorized" }, 401);
 
-    // The database function performs the same private.sync_secrets check as both exports.
-    // An empty bucket validates the secret without returning any storage rows.
-    const { error: authError } = await admin.rpc("sync_export_storage", {
-      p_bucket: "",
-      p_offset: 0,
-    }, { headers: { "x-sync-secret": syncSecret } });
-    if (authError) {
-      return jsonResponse(
-        { error: authError.code === "42501" ? "Unauthorized" : "Authorization check failed" },
-        authError.code === "42501" ? 401 : 500,
-      );
-    }
+    const { data: ok, error: authError } = await admin.rpc("check_sync_export_secret", { p_secret: syncSecret });
+    if (authError) return jsonResponse({ error: "Authorization check failed" }, 500);
+    if (ok !== true) return jsonResponse({ error: "Unauthorized" }, 401);
 
     const parsed = BodySchema.safeParse(await req.json().catch(() => null));
     if (!parsed.success) {
@@ -58,20 +49,20 @@ Deno.serve(async (req) => {
       if (error) return jsonResponse({ error: "Could not create signed URLs" }, 400);
 
       for (const item of data ?? []) {
-        if (!item.path || item.error || !item.signedURL) {
+        if (!item.path || item.error || !(item.signedUrl)) {
           return jsonResponse({ error: `Could not sign path: ${item.path ?? "unknown"}` }, 404);
         }
-        signedByPath.set(item.path, item.signedURL);
+        signedByPath.set(item.path, item.signedUrl);
       }
     }
 
     const files = paths.map((path) => {
       const url = signedByPath.get(path);
       if (!url) throw new Error(`Missing signed URL for ${path}`);
-      return { path, url };
+      return { path, signedUrl: url };
     });
 
-    return jsonResponse({ bucket, expires_in: 3600, file_count: files.length, files });
+    return jsonResponse(files);
   } catch (error) {
     console.error("export-storage-urls failed", error instanceof Error ? error.message : "Unknown error");
     return jsonResponse({ error: "Could not create signed URLs" }, 500);
