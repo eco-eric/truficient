@@ -8,6 +8,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, CheckCircle, Phone } from "lucide-react";
 import { trackConversion } from "@/utils/conversionTracking";
+import { SmsConsentField } from "./SmsConsentField";
+import { smsConsentNote } from "./smsConsent";
 
 const formatPhoneNumber = (value: string): string => {
   const digits = value.replace(/\D/g, "");
@@ -47,6 +49,7 @@ export const EstimateRequestForm = ({
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
   const [data, setData] = useState({ name: "", phone: "", zip: "", message: "" });
+  const [smsConsent, setSmsConsent] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -78,7 +81,7 @@ export const EstimateRequestForm = ({
     try {
       const [firstName, ...rest] = parsed.data.name.split(" ");
       const lastName = rest.join(" ") || "(not provided)";
-      const message = `System Type: ${systemType}\nZIP: ${parsed.data.zip}\nSource Page: ${sourcePage}\n\n${parsed.data.message}`;
+      const message = `System Type: ${systemType}\nZIP: ${parsed.data.zip}\nSource Page: ${sourcePage}\n\n${parsed.data.message}\n\n${smsConsentNote(smsConsent)}`;
       const source = `Estimate Page – ${systemType}`;
 
       const placeholderEmail = `noemail+${Date.now()}@truficient.com`;
@@ -220,6 +223,13 @@ export const EstimateRequestForm = ({
           {errors.message && <p className="text-xs text-destructive">{errors.message}</p>}
         </div>
 
+        <SmsConsentField
+          id="ef-sms-consent"
+          checked={smsConsent}
+          onChange={setSmsConsent}
+          disabled={submitting}
+        />
+
         <div className="flex flex-col sm:flex-row gap-3">
           <Button type="submit" size="lg" className="flex-1" disabled={submitting}>
             {submitting ? (
@@ -238,10 +248,6 @@ export const EstimateRequestForm = ({
             </a>
           </Button>
         </div>
-
-        <p className="text-xs text-muted-foreground text-center">
-          By submitting, you agree to receive SMS or email responses from Truficient. Message and data rates may apply. Reply STOP to opt out.
-        </p>
       </form>
     </div>
   );

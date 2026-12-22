@@ -15,6 +15,8 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, CheckCircle } from 'lucide-react';
 import { trackConversion } from '@/utils/conversionTracking';
+import { SmsConsentField } from './SmsConsentField';
+import { smsConsentNote } from './smsConsent';
 
 // Phone formatting utility
 const formatPhoneNumber = (value: string): string => {
@@ -70,6 +72,7 @@ export const ContactForm = ({
     serviceType: defaultServiceType,
     message: '',
   });
+  const [smsConsent, setSmsConsent] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const handleInputChange = (
@@ -109,6 +112,8 @@ export const ContactForm = ({
       return;
     }
 
+    const message = `${parsed.data.message}\n\n${smsConsentNote(smsConsent)}`;
+
     setIsSubmitting(true);
     try {
       // Save to contact_submissions (triggers admin notification + auto-task)
@@ -120,7 +125,7 @@ export const ContactForm = ({
           email: parsed.data.email,
           phone: parsed.data.phone,
           service_type: parsed.data.serviceType,
-          message: parsed.data.message,
+          message,
           status: 'new',
         });
       if (submitError) throw submitError;
@@ -134,7 +139,7 @@ export const ContactForm = ({
             email: parsed.data.email,
             phone: parsed.data.phone,
             serviceType: parsed.data.serviceType,
-            message: parsed.data.message,
+            message,
             source,
           },
         })
@@ -298,6 +303,13 @@ export const ContactForm = ({
         )}
       </div>
 
+      <SmsConsentField
+        id="sms-consent"
+        checked={smsConsent}
+        onChange={setSmsConsent}
+        disabled={isSubmitting}
+      />
+
       <Button type="submit" className="w-full" disabled={isSubmitting}>
         {isSubmitting ? (
           <>
@@ -308,11 +320,6 @@ export const ContactForm = ({
           'Send Message'
         )}
       </Button>
-
-      <p className="text-xs text-muted-foreground text-center">
-        By submitting, you agree to receive SMS or email responses from Truficient.
-        Message and data rates may apply. Reply STOP to opt out.
-      </p>
     </form>
   );
 };

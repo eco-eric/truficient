@@ -435,7 +435,7 @@ export default function SmartGroupMarchLanding() {
                     </div>
                     <div className="gb-fg"><label>Referred by (optional)</label><input type="text" value={referral} onChange={(e) => setReferral(e.target.value)} placeholder="Friend's name or 'Facebook post'" /></div>
                     <button type="submit" className="gb-form-btn" disabled={submitting}>{submitting ? "Sending..." : "Send Me the Details →"}</button>
-                    <p className="gb-form-fine">By submitting you agree to receive email and SMS from Truficient Energy Solutions. We never share your info. Unsubscribe anytime.</p>
+                    <p className="gb-form-fine">By submitting you agree to be contacted by phone or email by Truficient Energy Solutions. We never share your info. Unsubscribe anytime.</p>
                   </form>
                 ) : (
                   <div className="gb-success-msg">

@@ -33,7 +33,7 @@ const PrivacyPolicy = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-            Last Updated: March 09, 2026
+            Last Updated: December 22, 2026
           </motion.p>
         </div>
       </motion.section>
@@ -207,7 +207,6 @@ const PrivacyPolicy = () => {
                   <li>Appointment reminders</li>
                   <li>Service notifications</li>
                   <li>Follow-up communications</li>
-                  <li>Promotional messages related to our services</li>
                 </ul>
                 <div className="bg-muted p-4 rounded border border-border">
                   <p className="text-muted-foreground">
