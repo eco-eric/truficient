@@ -33,7 +33,7 @@ const TermsOfService = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-            Last Updated: March 09, 2026
+            Last Updated: December 22, 2026
           </motion.p>
         </div>
       </motion.section>
@@ -90,14 +90,13 @@ const TermsOfService = () => {
                   Truficient Energy Solutions, LLC provides energy consulting and efficiency solutions for homeowners and businesses.
                 </p>
                 <p className="text-muted-foreground mb-4">
-                  Individuals who submit their information through the opt-in form on our website may receive SMS and email communications from us. These communications may include both non-marketing and marketing messages, including but not limited to:
+                  Individuals who check the optional text message box on a form on our website, or who agree to receive texts when they speak with us, may receive text messages from us about their request and service, including:
                 </p>
                 <ul className="list-disc list-inside text-muted-foreground space-y-2 ml-4 mb-4">
                   <li>Appointment confirmations and reminders</li>
                   <li>Service notifications and updates</li>
                   <li>Account or service related communications</li>
                   <li>Follow-up communications related to your inquiry</li>
-                  <li>Promotional messages or special offers related to our services</li>
                 </ul>
                 <p className="text-muted-foreground">
                   Message frequency may vary depending on your interaction with our services.
@@ -108,10 +107,10 @@ const TermsOfService = () => {
               <section id="consent" className="mb-12">
                 <h2 className="text-3xl font-bold text-primary mb-4 pb-2 border-b-2 border-secondary">3. Consent to Receive Messages</h2>
                 <p className="text-muted-foreground mb-4">
-                  By providing your phone number and submitting the opt-in form on our website, you consent to receive text messages from Truficient Energy Solutions, LLC.
+                  By checking the text message box on a form on our website, or by telling us you agree to receive texts, you consent to receive text messages from Truficient Energy Solutions, LLC. The box is optional and is never checked for you.
                 </p>
                 <p className="text-muted-foreground mb-4">
-                  These messages may include non-marketing and marketing communications related to our services.
+                  These messages are about your request, estimates, appointments and service. We ask for separate consent before sending any promotional texts.
                 </p>
                 <div className="bg-muted border-l-4 border-secondary p-4 rounded">
                   <p className="text-foreground font-bold">
@@ -124,7 +123,7 @@ const TermsOfService = () => {
               <section id="frequency" className="mb-12">
                 <h2 className="text-3xl font-bold text-primary mb-4 pb-2 border-b-2 border-secondary">4. Message Frequency</h2>
                 <p className="text-muted-foreground">
-                  Message frequency may vary depending on your interaction with our services, service updates, or marketing communications.
+                  Message frequency may vary depending on your interaction with our services, or service updates.
                 </p>
               </section>
 
