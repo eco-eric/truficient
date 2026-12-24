@@ -1,8 +1,9 @@
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
 import { ViteImageOptimizer } from "vite-plugin-image-optimizer";
+import { pageTexts } from "./scripts/page-texts.mjs";
 
 // NOTE: The SEO prerender + sitemap generation run as an explicit post-build
 // step (`scripts/prerender.mjs`, invoked by the npm `build` script), NOT as a
@@ -19,6 +20,7 @@ export default defineConfig(({ mode }) => ({
   },
   plugins: [
     react(),
+    pageTexts(loadEnv(mode, process.cwd(), "VITE_")),
     mode === "development" && componentTagger(),
     ViteImageOptimizer({
       jpg: { quality: 70 },
