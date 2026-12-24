@@ -53,3 +53,23 @@ Ready to Experience
 ## Closing text
 
 Join thousands of satisfied DFW homeowners and businesses who trust Truficient for all their heating and cooling needs.
+
+## Vendor heading
+
+Looks like you're offering us a service
+
+## Vendor introduction
+
+We have a separate form for that. We've kept what you wrote, so add your company and send it here. We do read these.
+
+## Vendor customer question
+
+Did we get that wrong? If you need our help with your home or business, send your message straight to our team.
+
+## Vendor customer button
+
+I'm a customer, send my message
+
+## Vendor thank you
+
+Thanks. We've received your information and will reach out if it's a fit.

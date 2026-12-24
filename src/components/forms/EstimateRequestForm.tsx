@@ -8,6 +8,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, CheckCircle, Phone } from "lucide-react";
 import { trackConversion } from "@/utils/conversionTracking";
+import { VendorForm } from "./VendorForm";
+import { useFormScreening } from "./useFormScreening";
 import { SmsConsentField } from "./SmsConsentField";
 import { smsConsentNote } from "./smsConsent";
 
@@ -48,6 +50,7 @@ export const EstimateRequestForm = ({
   const { toast } = useToast();
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
+  const { pitch, looksLikePitch, clearPitch, sendVendorForm } = useFormScreening();
   const [data, setData] = useState({ name: "", phone: "", zip: "", message: "" });
   const [smsConsent, setSmsConsent] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -64,8 +67,12 @@ export const EstimateRequestForm = ({
     }
   };
 
-  const onSubmit = async (e: React.FormEvent) => {
+  const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    return sendForm(false);
+  };
+
+  const sendForm = async (saysCustomer: boolean) => {
     const parsed = schema.safeParse(data);
     if (!parsed.success) {
       const fe: Record<string, string> = {};
@@ -81,6 +88,20 @@ export const EstimateRequestForm = ({
     try {
       const [firstName, ...rest] = parsed.data.name.split(" ");
       const lastName = rest.join(" ") || "(not provided)";
+      if (
+        !saysCustomer &&
+        (await looksLikePitch({
+          firstName,
+          lastName: rest.join(" "),
+          email: "",
+          phone: parsed.data.phone,
+          serviceType: systemType,
+          message: parsed.data.message,
+        }))
+      ) {
+        return;
+      }
+
       const message = `System Type: ${systemType}\nZIP: ${parsed.data.zip}\nSource Page: ${sourcePage}\n\n${parsed.data.message}\n\n${smsConsentNote(smsConsent)}`;
       const source = `Estimate Page – ${systemType}`;
 
@@ -117,6 +138,7 @@ export const EstimateRequestForm = ({
         content_category: systemType,
       });
 
+      clearPitch();
       setSuccess(true);
       toast({ title: "Request received!", description: "We'll be in touch within 24 hours." });
     } catch (err) {
@@ -145,6 +167,19 @@ export const EstimateRequestForm = ({
             Call 214-238-4349
           </a>
         </p>
+      </div>
+    );
+  }
+
+  if (pitch) {
+    return (
+      <div id="estimate-form" className="rounded-xl border bg-card p-6 md:p-8 scroll-mt-24">
+        <VendorForm
+          form={pitch.form}
+          onSend={sendVendorForm}
+          onCustomer={() => sendForm(true)}
+          sendingAsCustomer={submitting}
+        />
       </div>
     );
   }
