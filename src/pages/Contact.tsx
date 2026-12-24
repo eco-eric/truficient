@@ -1,3 +1,4 @@
+import text from 'virtual:page-text/contact';
 import { motion } from 'framer-motion';
 import { Phone, Mail, MapPin, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -7,6 +8,10 @@ import Footer from '@/components/layout/Footer';
 import { usePageSEO } from '@/hooks/usePageSEO';
 import { trackPhoneCallClick } from '@/utils/conversionTracking';
 import { ContactForm } from '@/components/forms/ContactForm';
+import { InlineText } from '@/components/InlineText';
+import { pageParts } from '@/lib/pageText';
+
+const part = pageParts(text);
 
 const contactInfo = [
   {
@@ -56,13 +61,13 @@ const Contact = () => {
             className="text-center"
           >
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-              Contact Us
+              {part('Page heading')}
             </h1>
             <p className="text-xl md:text-2xl opacity-90 max-w-3xl mx-auto mb-4">
-              Your Go-To HVAC Experts for Life
+              {part('Tagline')}
             </p>
             <p className="text-lg opacity-80 max-w-2xl mx-auto">
-              DFW's Trusted HVAC Experts – Here When You Need Us
+              {part('Line under the tagline')}
             </p>
           </motion.div>
         </div>
@@ -78,7 +83,7 @@ const Contact = () => {
             viewport={{ once: true }}
             className="text-lg text-muted-foreground text-center max-w-3xl mx-auto"
           >
-            At <strong className="text-foreground">Truficient HVAC Solutions</strong>, your comfort is our priority. Whether you need a routine HVAC tune-up, a fast repair, or an energy-efficient system upgrade, our expert technicians are ready to help—day or night, rain or shine.
+            <InlineText boldClass="text-foreground">{part('Introduction')}</InlineText>
           </motion.p>
         </div>
       </section>
@@ -136,10 +141,10 @@ const Contact = () => {
               <Card className="bg-card">
                 <CardContent className="p-8">
                   <h2 className="text-2xl font-bold mb-2 text-card-foreground">
-                    Have a Question?
+                    {part('Form heading')}
                   </h2>
                   <p className="text-muted-foreground mb-6">
-                    Fill out the form below and we'll get back to you within 24 hours.
+                    <InlineText>{part('Form introduction')}</InlineText>
                   </p>
                   
                   <ContactForm source="Website Contact Page" />
@@ -190,9 +195,9 @@ const Contact = () => {
               {/* Quick Contact */}
               <Card className="bg-primary text-primary-foreground">
                 <CardContent className="p-6">
-                  <h3 className="font-bold text-xl mb-4">Need Immediate Assistance?</h3>
+                  <h3 className="font-bold text-xl mb-4">{part('Urgent help heading')}</h3>
                   <p className="opacity-90 mb-4">
-                    With Truficient Service, you can expect the job to be done right. Our fair, transparent rates help your home or business become more efficient—without breaking the bank.
+                    <InlineText>{part('Urgent help text')}</InlineText>
                   </p>
                   <div className="flex flex-col sm:flex-row gap-3">
                     <Button 
@@ -216,7 +221,7 @@ const Contact = () => {
                 <CardContent className="p-6">
                   <h3 className="font-bold text-card-foreground mb-3">Service Areas</h3>
                   <p className="text-muted-foreground text-sm leading-relaxed">
-                    We proudly serve the entire Dallas-Fort Worth Metroplex including: Dallas, Richardson, Plano, Frisco, McKinney, Allen, Garland, Mesquite, Irving, Arlington, Fort Worth, and surrounding areas.
+                    <InlineText>{part('Service areas')}</InlineText>
                   </p>
                 </CardContent>
               </Card>
@@ -242,12 +247,11 @@ const Contact = () => {
             viewport={{ once: true }}
             className="text-center text-primary-foreground"
           >
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 leading-tight">
-              Ready to Experience<br />
-              5-Star HVAC Service?
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 leading-tight whitespace-pre-line">
+              {part('Closing heading')}
             </h2>
             <p className="text-lg md:text-xl mb-8 max-w-3xl mx-auto opacity-90">
-              Join thousands of satisfied DFW homeowners and businesses who trust Truficient for all their heating and cooling needs.
+              <InlineText>{part('Closing text')}</InlineText>
             </p>
             <Button 
               size="lg" 

@@ -1,5 +1,6 @@
 import { Checkbox } from '@/components/ui/checkbox';
-import { SMS_CONSENT_LABEL } from './smsConsent';
+import { InlineText } from '@/components/InlineText';
+import { SMS_CONSENT_DETAILS, SMS_CONSENT_LABEL } from './smsConsent';
 
 interface SmsConsentFieldProps {
   id: string;
@@ -8,7 +9,7 @@ interface SmsConsentFieldProps {
   disabled?: boolean;
 }
 
-/** Optional, never pre-checked, and separate from submitting the form. */
+/** Optional, never pre-checked, and separate from submitting the form. Only its words can change (page-texts/contact.md). */
 export const SmsConsentField = ({ id, checked, onChange, disabled }: SmsConsentFieldProps) => (
   <div className="flex items-start gap-3 rounded-md border p-3 text-left">
     <Checkbox
@@ -24,16 +25,7 @@ export const SmsConsentField = ({ id, checked, onChange, disabled }: SmsConsentF
         {SMS_CONSENT_LABEL} (optional)
       </label>
       <p id={`${id}-details`} className="text-xs text-muted-foreground">
-        Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP
-        for help. Consent is not a condition of purchase. See our{' '}
-        <a href="/terms-of-service/" target="_blank" rel="noopener" className="underline">
-          Terms of Service
-        </a>{' '}
-        and{' '}
-        <a href="/privacy-policy/" target="_blank" rel="noopener" className="underline">
-          Privacy Policy
-        </a>
-        .
+        <InlineText>{SMS_CONSENT_DETAILS}</InlineText>
       </p>
     </div>
   </div>
