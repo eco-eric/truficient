@@ -15,6 +15,8 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, CheckCircle } from 'lucide-react';
 import { trackConversion } from '@/utils/conversionTracking';
+import { VendorForm } from './VendorForm';
+import { useFormScreening, type ScreenedForm } from './useFormScreening';
 import { SmsConsentField } from './SmsConsentField';
 import { smsConsentNote } from './smsConsent';
 
@@ -64,6 +66,7 @@ export const ContactForm = ({
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const { pitch, looksLikePitch, clearPitch, sendVendorForm } = useFormScreening();
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -93,9 +96,12 @@ export const ContactForm = ({
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    return sendForm(false);
+  };
 
+  const sendForm = async (saysCustomer: boolean) => {
     const parsed = contactSchema.safeParse(formData);
     if (!parsed.success) {
       const fieldErrors: Record<string, string> = {};
@@ -116,6 +122,8 @@ export const ContactForm = ({
 
     setIsSubmitting(true);
     try {
+      if (!saysCustomer && (await looksLikePitch(parsed.data as ScreenedForm))) return;
+
       // Save to contact_submissions (triggers admin notification + auto-task)
       const { error: submitError } = await supabase
         .from('contact_submissions')
@@ -153,6 +161,7 @@ export const ContactForm = ({
         content_category: parsed.data.serviceType,
       });
 
+      clearPitch();
       setIsSuccess(true);
       toast({
         title: 'Message sent!',
@@ -185,6 +194,17 @@ export const ContactForm = ({
           </a>
         </p>
       </div>
+    );
+  }
+
+  if (pitch) {
+    return (
+      <VendorForm
+        form={pitch.form}
+        onSend={sendVendorForm}
+        onCustomer={() => sendForm(true)}
+        sendingAsCustomer={isSubmitting}
+      />
     );
   }
 

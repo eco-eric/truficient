@@ -9,6 +9,8 @@ import { useToast } from '@/hooks/use-toast';
 import { Loader2, CheckCircle, Calendar, Home, ClipboardList, MapPin } from 'lucide-react';
 import { trackConversion } from '@/utils/conversionTracking';
 import { AddressAutocomplete, AddressComponents } from '@/components/AddressAutocomplete';
+import { VendorForm } from './VendorForm';
+import { useFormScreening } from './useFormScreening';
 import { isInServiceArea, getServiceAreaDisplay } from '@/lib/serviceArea';
 
 // Phone formatting utility
@@ -24,6 +26,7 @@ export const OnsiteEstimateForm = () => {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const { pitch, looksLikePitch, clearPitch, sendVendorForm } = useFormScreening();
   const [addressError, setAddressError] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     firstName: '',
@@ -74,9 +77,12 @@ export const OnsiteEstimateForm = () => {
     }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
+    return sendForm(false);
+  };
+
+  const sendForm = async (saysCustomer: boolean) => {
     if (addressError || !formData.city) {
       toast({
         title: 'Address Required',
@@ -89,6 +95,9 @@ export const OnsiteEstimateForm = () => {
     setIsSubmitting(true);
 
     try {
+      const { firstName, lastName, email, phone, message } = formData;
+      if (!saysCustomer && (await looksLikePitch({ firstName, lastName, email, phone, serviceType: 'Onsite Estimate', message }))) return;
+
       const fullAddress = `${formData.streetAddress}, ${formData.city}, ${formData.state} ${formData.zipCode}`;
       
       // Save to contact_submissions table
@@ -112,6 +121,7 @@ export const OnsiteEstimateForm = () => {
         content_category: 'Onsite Estimate',
       });
 
+      clearPitch();
       setIsSuccess(true);
       toast({
         title: 'Request Submitted!',
@@ -138,6 +148,21 @@ export const OnsiteEstimateForm = () => {
           <p className="text-muted-foreground">
             We'll contact you within 24 hours to schedule your free onsite estimate.
           </p>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  if (pitch) {
+    return (
+      <Card className="border-border/50 shadow-lg">
+        <CardContent className="pt-6">
+          <VendorForm
+            form={pitch.form}
+            onSend={sendVendorForm}
+            onCustomer={() => sendForm(true)}
+            sendingAsCustomer={isSubmitting}
+          />
         </CardContent>
       </Card>
     );

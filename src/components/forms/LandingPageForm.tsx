@@ -15,6 +15,8 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, CheckCircle } from 'lucide-react';
 import { trackConversion } from '@/utils/conversionTracking';
+import { VendorForm } from './VendorForm';
+import { useFormScreening } from './useFormScreening';
 
 interface FieldsConfig {
   firstName: boolean;
@@ -45,6 +47,7 @@ export const LandingPageForm = ({ slug, className, onSuccess }: LandingPageFormP
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const { pitch, looksLikePitch, clearPitch, sendVendorForm } = useFormScreening();
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -78,13 +81,19 @@ export const LandingPageForm = ({ slug, className, onSuccess }: LandingPageFormP
     setFormData((prev) => ({ ...prev, serviceType: value }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    return sendForm(false);
+  };
+
+  const sendForm = async (saysCustomer: boolean) => {
     if (!formConfig) return;
 
     setIsSubmitting(true);
 
     try {
+      if (!saysCustomer && (await looksLikePitch(formData))) return;
+
       // Save submission to database
       const { error: submitError } = await supabase
         .from('landing_page_submissions')
@@ -107,6 +116,7 @@ export const LandingPageForm = ({ slug, className, onSuccess }: LandingPageFormP
         content_category: formConfig.form_type,
       });
 
+      clearPitch();
       setIsSuccess(true);
       onSuccess?.();
 
@@ -147,6 +157,19 @@ export const LandingPageForm = ({ slug, className, onSuccess }: LandingPageFormP
       <div className="text-center py-8">
         <CheckCircle className="h-16 w-16 text-green-500 mx-auto mb-4" />
         <p className="text-lg font-medium">{formConfig.success_message}</p>
+      </div>
+    );
+  }
+
+  if (pitch) {
+    return (
+      <div className={className}>
+        <VendorForm
+          form={pitch.form}
+          onSend={sendVendorForm}
+          onCustomer={() => sendForm(true)}
+          sendingAsCustomer={isSubmitting}
+        />
       </div>
     );
   }
