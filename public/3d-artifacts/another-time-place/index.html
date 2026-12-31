@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Patio comfort 3D model | Truficient</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://truficient.com/3d-artifacts/another-time-place/">
+<link rel="icon" href="/favicon.ico">
+<meta name="description" content="Interactive 3D model of the Another Time &amp; Place Grille patio with the new comfort system at true size.">
+<meta property="og:title" content="Your patio in 3D | Truficient">
+<meta property="og:description" content="Drag to look around the patio with the new units in place.">
+<meta property="og:image" content="https://truficient.com/3d-artifacts/another-time-place/preview.jpg">
+<meta property="og:url" content="https://truficient.com/3d-artifacts/another-time-place/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#111315;--panel:#1b1e22;--line:#343940;--ink:#f3f1ec;--dim:#b9bbbd;--amber:#FFB647}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:end;justify-content:space-between;padding:22px max(4vw,16px) 16px}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.08;margin:0;letter-spacing:-.02em;font-weight:700}
+header p{margin:6px 0 0;color:var(--dim);max-width:62ch}
+header img{height:34px;width:auto}
+#stage{position:relative;height:min(74vh,780px);min-height:430px;background:#0c0d0f;overflow:hidden}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-3px}
+#stage canvas:active{cursor:grabbing}
+#wait{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:#0c0d0f;color:var(--dim)}
+.tag{position:absolute;left:0;top:0;pointer-events:none;background:rgba(17,19,21,.86);border:1px solid rgba(255,182,71,.75);border-radius:8px;padding:5px 10px;font-size:13px;line-height:1.35;white-space:nowrap;will-change:transform}
+.tag b{display:block;font-weight:600}.tag span{color:var(--dim)}
+.bar{display:flex;flex-wrap:wrap;gap:12px 26px;padding:14px max(4vw,16px);background:var(--panel);border-block:1px solid var(--line)}
+fieldset{border:0;padding:0;margin:0}legend{padding:0;font-size:13px;color:var(--dim);margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+button{font:500 15px/1 Inter,system-ui,sans-serif;color:var(--ink);background:#282c32;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{border-color:#6a7079}button[aria-pressed=true]{background:var(--amber);color:#16130c;border-color:var(--amber);font-weight:600}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+section{padding:clamp(30px,5vw,60px) max(4vw,16px);max-width:1320px;margin:auto}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
+section>p{margin:0 0 22px;color:var(--dim);max-width:66ch}
+#kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+#kit svg{width:100%;height:auto;display:block}
+#kit h3{font-size:18px;margin:12px 0 2px}#kit p{margin:0;color:var(--dim)}#kit strong{display:block;font-size:22px;margin:6px 0 2px;font-weight:600}
+.note{border-top:1px solid var(--line);color:var(--dim);font-size:15px}.note p{max-width:80ch;margin:0}
+@media(max-width:760px){#kit{grid-template-columns:minmax(0,1fr);gap:34px}#stage{height:62vh;min-height:380px}header img{height:26px}.tag span{display:none}}
+</style></head><body>
+<header><div><h1>Your patio with the new units in place</h1><p>Four ceiling-suspended units in gloss black, hung along the ridge. Drag to look around, scroll or pinch to move closer.</p></div><img src="logo.png" alt="Truficient HVAC"></header>
+<div id="stage"><canvas id="cv" tabindex="0" aria-label="3D model of the patio. Arrow keys turn the view, plus and minus zoom."></canvas><div id="tags"></div><div id="wait" role="status">Building the patio…</div></div>
+<div class="bar">
+<fieldset><legend>Stand here</legend><div class="row" id="views"></div></fieldset>
+<fieldset><legend>Unit covers</legend><div class="row" id="finish"><button data-v="black">Gloss black</button><button data-v="white">Factory white</button></div></fieldset>
+<fieldset><legend>Time of day</legend><div class="row" id="time"><button data-v="day">Day</button><button data-v="evening">Evening</button></div></fieldset>
+<fieldset><legend>Show</legend><div class="row" id="show"><button data-v="tags">Sizes</button><button data-v="air">Airflow</button><button data-v="pipe">Refrigerant lines</button></div></fieldset>
+</div>
+<section><h2>The equipment, drawn to one scale</h2><p>Sizes come from the Mitsubishi Electric submittal sheets. The figure is 5 ft 9 in tall.</p><div id="kit"></div></section>
+<section class="note"><p>Unit positions follow the unit location drawing. Patio length, depth and 14 ft 3½ in peak height come from the plans. Header heights, roof slope, hanging height, furniture and planting are matched to site photos, so treat those as close, not measured. Final hanging points are confirmed on site.</p></section>
+<script src="three.min.js"></script><script src="OrbitControls.js"></script><script src="patio.js"></script>
+<script>{
+const $=s=>document.querySelector(s),cv=$('#cv'),stage=$('#stage');
+const SIZE={36:['36k ceiling unit','63 × 26¾ × 9¹⁄₁₆ in'],24:['24k ceiling unit','50⅜ × 26¾ × 9¹⁄₁₆ in'],hp:['10-ton heat pump','41⅜ × 18⅛ × 65⁷⁄₁₆ in']};
+const VIEWS={
+ room:{n:'Inside',c:[14.5,5.6,29],t:[39,9.2,14.5],f:62},
+ door:{n:'Front door',c:[38.2,5.5,31],t:[36.6,9.6,12],f:70},
+ seat:{n:'At a table',c:[21.5,4.1,21.5],t:[31.5,10.6,16.5],f:60},
+ close:{n:'Close to a unit',c:[24.6,8.2,17.2],t:[30.6,11.5,12.2],f:46},
+ out:{n:'From the lot',c:[31,6.2,66],t:[39,7.6,28],f:48},
+ hp:{n:'Heat pump',c:[88,6.2,7.5],t:[75.8,4.4,-1.2],f:48},
+ top:{n:'From above',c:[37.7,60,50],t:[37.7,0,16.5],f:46,cut:1}};
+const st={view:'room',finish:'black',time:'evening',tags:false,air:false,pipe:true};
+let R,cam,ctl,P,dirty=true,fly=null;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tone(){R.toneMappingExposure=st.time==='day'?.95:1.05}
+function relight(){P.setTime(st.time);tone();P.reflect(R);R.shadowMap.needsUpdate=true;dirty=true}
+function go(k,now){const v=VIEWS[k];st.view=k;const asp=cam.aspect,wide=asp<1?Math.min(82,v.f*1.25):v.f,c=new THREE.Vector3(...v.c),t=new THREE.Vector3(...v.t);
+ if(asp<1.2&&(k==='top'||k==='out'))c.sub(t).multiplyScalar(Math.min(2.1,1.45/asp)).add(t);
+ P.G.roof.visible=!v.cut;ctl.maxDistance=k==='top'||k==='out'?150:46;
+ if(now||still){cam.position.copy(c);ctl.target.copy(t);cam.fov=wide;cam.updateProjectionMatrix();fly=null}
+ else fly={a:cam.position.clone(),b:c,ta:ctl.target.clone(),tb:t,fa:cam.fov,fb:wide,s:performance.now()};
+ dirty=true;paint()}
+function paint(){for(const b of document.querySelectorAll('#views button'))b.setAttribute('aria-pressed',b.dataset.v===st.view);
+ for(const b of document.querySelectorAll('#finish button'))b.setAttribute('aria-pressed',b.dataset.v===st.finish);
+ for(const b of document.querySelectorAll('#time button'))b.setAttribute('aria-pressed',b.dataset.v===st.time);
+ for(const b of document.querySelectorAll('#show button'))b.setAttribute('aria-pressed',st[b.dataset.v]);}
+$('#views').innerHTML=Object.entries(VIEWS).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join('');
+/* scale drawings: 1 unit = 1 inch */
+const man=x=>`<g fill="#4a5058" transform="translate(${x} 150)"><circle cx="0" cy="-64.5" r="4.6"/><path d="M-7-57q7-3 14 0l2 26-4 1-1-14-1 44h-3l-1-24-1 24h-3l-1-44-1 14-4-1z"/></g>`;
+const dim=(x1,x2,y,t)=>`<g stroke="#FFB647" stroke-width=".6"><path d="M${x1} ${y}H${x2}M${x1} ${y-2}v4M${x2} ${y-2}v4"/></g><text x="${(x1+x2)/2}" y="${y-2.6}" fill="#f3f1ec" font-size="6.4" text-anchor="middle">${t}</text>`;
+const vd=(x,y1,y2,t)=>`<g stroke="#FFB647" stroke-width=".6"><path d="M${x} ${y1}V${y2}M${x-2} ${y1}h4M${x-2} ${y2}h4"/></g><text x="${x+3}" y="${(y1+y2)/2+2}" fill="#f3f1ec" font-size="6.4">${t}</text>`;
+const head=(w,t)=>{const x=8;return `<path d="M${x} 5h${w}v9.06H${x}z" fill="#060607" stroke="#7a818b" stroke-width=".5"/><path d="M${x+2.1} 7.3h${w-4.2}v3.5H${x+2.1}z" fill="#24272b"/><path d="M${x+2.1} 8.2h${w-4.2}" stroke="#7a818b" stroke-width=".7"/><path d="M${x+3} 5V-6M${x+w-3} 5V-6" stroke="#7a818b" stroke-width=".7"/><path d="M0 -6h130" stroke="#5b616a" stroke-width="1.4"/>`+dim(x,x+w,24,t)+vd(x+w+4,5,14.06,'9¹⁄₁₆″')+vd(20,30,150,'about 11 ft to floor')};
+const hp=()=>{const x=8,y=150-65.44;let s=`<path d="M${x} ${y}h41.34v65.44H${x}z" fill="#d8d3c4"/>`;for(const c of [15.6,47.5])s+=`<rect x="${x+1.8}" y="${y+c-13.6}" width="27.2" height="27.2" fill="#3a3b3a"/><circle cx="${x+15.4}" cy="${y+c}" r="12.6" fill="#191a1a"/><circle cx="${x+15.4}" cy="${y+c}" r="7.5" fill="none" stroke="#55585a" stroke-width=".6"/>`;return s+vd(x+45,y,150,'65⁷⁄₁₆″')+dim(x,x+41.34,y-5,'41⅜″')};
+$('#kit').innerHTML=[[head(63,'63″')+man(104),'Two 36,000 BTU units','PCFY-L36NKMU-A','Blow toward the left side. 26¾ in front to back, 84 lb each.'],[head(50.375,'50⅜″')+man(104),'Two 24,000 BTU units','PCFY-L24NKMU-A','Blow toward the right side. 26¾ in front to back, 71 lb each.'],[hp()+man(104),'One 10-ton heat pump','MXZ-SM120TL','Outside on the building wall, just behind the patio corner. 18⅛ in deep, 421 lb.']].map(([g,a,m,d])=>`<div><svg viewBox="0 -10 130 164" role="img" aria-label="${a}, front view to scale beside a person"><path d="M0 150H130" stroke="#343940" stroke-width=".8"/>${g}</svg><h3>${a}</h3><p>${m}</p><p>${d}</p></div>`).join('');
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();dirty=true}
+function labels(){const el=$('#tags');if(!st.tags){el.innerHTML='';return}
+ if(el.childElementCount!==P.tags.length)el.innerHTML=P.tags.map(t=>`<div class="tag"><b>${SIZE[t.k][0]}</b><span>${SIZE[t.k][1]}</span></div>`).join('');
+ P.tags.forEach((t,i)=>{const v=t.pos.clone().project(cam),e=el.children[i],inside=cam.position.x<76&&cam.position.z<33&&P.G.roof.visible,on=v.z<1&&Math.abs(v.x)<1&&Math.abs(v.y)<1&&!(t.kind==='hp'&&inside)&&!(t.kind==='unit'&&st.view==='hp'&&!fly);
+  e.style.display=on?'':'none';e.style.transform=`translate(${(v.x+1)/2*stage.clientWidth}px,${(1-v.y)/2*stage.clientHeight}px) translate(-50%,${t.kind==='hp'?'-100%':'0'})`;});}
+function frame(now){requestAnimationFrame(frame);
+ if(fly){let k=Math.min(1,(now-fly.s)/1100);const s=k*k*(3-2*k);cam.position.lerpVectors(fly.a,fly.b,s);ctl.target.lerpVectors(fly.ta,fly.tb,s);cam.fov=fly.fa+(fly.fb-fly.fa)*s;cam.updateProjectionMatrix();dirty=true;if(k===1)fly=null}
+ ctl.update();if(cam.position.y<.6){cam.position.y=.6;dirty=true}
+ if(dirty){dirty=false;R.render(P.scene,cam);labels()}}
+function start(){try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:/shot/.test(location.hash)})}catch(e){$('#wait').textContent='This device could not open the 3D view. Try it in Chrome, Edge or Safari on a phone or computer.';return}
+ R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;
+ cam=new THREE.PerspectiveCamera(60,1.6,.15,600);ctl=new THREE.OrbitControls(cam,cv);ctl.enableDamping=!still;ctl.dampingFactor=.09;ctl.rotateSpeed=.55;ctl.minDistance=2;ctl.maxPolarAngle=Math.PI*.93;ctl.addEventListener('change',()=>dirty=true);ctl.addEventListener('start',()=>fly=null);
+ P=Patio.build();P.G.pipe.visible=st.pipe;P.G.air.visible=st.air;P.setFinish(st.finish);size();go(st.view,true);relight();
+ new ResizeObserver(size).observe(stage);
+ $('#views').onclick=e=>{const v=e.target.dataset.v;if(v)go(v)};
+ $('#finish').onclick=e=>{const v=e.target.dataset.v;if(v){st.finish=v;P.setFinish(v);dirty=true;paint()}};
+ $('#time').onclick=e=>{const v=e.target.dataset.v;if(v){st.time=v;relight();paint()}};
+ $('#show').onclick=e=>{const v=e.target.dataset.v;if(v){st[v]=!st[v];if(P.G[v])P.G[v].visible=st[v];dirty=true;paint()}};
+ cv.addEventListener('keydown',e=>{const o=cam.position.clone().sub(ctl.target),s=new THREE.Spherical().setFromVector3(o),k=e.key;if(k==='ArrowLeft')s.theta-=.08;else if(k==='ArrowRight')s.theta+=.08;else if(k==='ArrowUp')s.phi-=.06;else if(k==='ArrowDown')s.phi+=.06;else if(k==='+'||k==='=')s.radius*=.9;else if(k==='-')s.radius*=1.1;else return;e.preventDefault();fly=null;s.phi=Math.min(2.9,Math.max(.05,s.phi));cam.position.setFromSpherical(s).add(ctl.target);dirty=true});
+ window.__p={go,st,relight,paint,P,get dirty(){return dirty},poke(){dirty=true}};$('#wait').remove();requestAnimationFrame(frame)}
+setTimeout(start,30);
+}</script></body></html>
