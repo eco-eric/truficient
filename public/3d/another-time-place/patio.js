@@ -12,9 +12,10 @@ const SPEC = {
   '24': {model:'PCFY-L24NKMU-A', w:1280*MM, d:680*MM, h:230*MM, outlet:1173*MM, grille:1198*MM, bolt:1237*MM},
   hp:  {model:'MXZ-SM120TL', w:1050*MM, d:460*MM, h:1662*MM}
 };
+// Eric, 2026-12-31: 36k units on the south (heat pump) side, 24k across the ridge. Swapped from the drawing.
 const UNITS = [
-  {k:'36', x:px(582), z:pz(473), dir:-1}, {k:'36', x:px(582), z:pz(687), dir:-1},
-  {k:'24', x:px(780), z:pz(473), dir: 1}, {k:'24', x:px(780), z:pz(687), dir: 1}
+  {k:'24', x:px(582), z:pz(473), dir:-1}, {k:'24', x:px(582), z:pz(687), dir:-1},
+  {k:'36', x:px(780), z:pz(473), dir: 1}, {k:'36', x:px(780), z:pz(687), dir: 1}
 ];
 const UNIT_TOP = 12.05;
 
